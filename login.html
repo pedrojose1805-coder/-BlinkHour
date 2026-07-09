@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | BlinkHour</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="logo-login">
+            👁️
+        </div>
+
+        <h1>Bem-vindo!</h1>
+
+        <p>Entre para continuar.</p>
+
+
+        <input 
+        type="text" 
+        id="nomeLogin"
+        placeholder="Nome completo">
+
+
+        <input 
+        type="password"
+        id="senhaLogin"
+        placeholder="Senha">
+
+
+        <button onclick="entrar()">
+            Entrar
+        </button>
+
+
+        <p class="cadastro-link">
+
+            Ainda não tem conta?
+
+            <a href="cadastro.html">
+                Criar conta
+            </a>
+
+        </p>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+function entrar(){
+
+let nome =
+document.getElementById("nomeLogin").value;
+
+let senha =
+document.getElementById("senhaLogin").value;
+
+
+let nomeSalvo =
+localStorage.getItem("nome");
+
+let senhaSalva =
+localStorage.getItem("senha");
+
+
+if(nome == "" || senha == ""){
+
+alert("Preencha todos os campos.");
+return;
+
+}
+
+
+if(nome == nomeSalvo && senha == senhaSalva){
+
+window.location.href="dashboard.html";
+
+}
+
+else{
+
+alert("Nome ou senha incorretos.");
+
+}
+
+
+}
+
+</script>
+
+
+</body>
+
+</html>
